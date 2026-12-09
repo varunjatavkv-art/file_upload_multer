@@ -1,12 +1,18 @@
 import express from "express";
 import path from "path";
 import { profileImageRouter } from "./routes/profile_image.js";
+import { dbConnection } from "./db/connection.js";
+import { config } from "dotenv";
+config();
 
 const app = express();
-const PORT = 8000;
+const PORT = process.env.PORT || 8080;
+const MONGO_URI = process.env.MONGO_URI;
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
+
+dbConnection(MONGO_URI);
 
 app.set("view engine", "ejs");
 app.set("views", path.resolve("./views"));
